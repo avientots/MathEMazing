@@ -1,45 +1,31 @@
+# 🎮 MathEMazing - Educational Adventure Game 🧩
 
-# MathEMazing
+An educational adventure game where players explore different locations, solve mathematical challenges, and collect special artifacts to uncover a hidden story.
 
-## About the Project
-MathEMazing is an educational game project where the player explores different places to obtain the artifacts needed to unlock a story hidden within those items. It is a game that utilizes mathematics as a main component and a learning tool, incorporating mathematical challenges and problem-solving activities into its gameplay. Through exploration, puzzles, and interactive encounters, players are encouraged to apply their mathematical knowledge while progressing through the story. The game aims to make learning mathematics more enjoyable, engaging, and interactive by combining education with adventure.
+MathEMazing combines adventure gameplay with mathematics, allowing players to apply their problem-solving skills while exploring different environments and overcoming challenges.
 
-## Game Features
-- **Exploration:** Explore different locations and discover hidden artifacts.
-- **Mathematical Challenges:** Solve math problems to overcome obstacles and progress.
-- **Artifact Collection:** Collect special artifacts that reveal parts of the hidden story.
-- **Story Progression:** Unlock new parts of the storyline by obtaining artifacts.
-- **Adventure Gameplay:** Experience an interactive adventure while learning mathematics.
+---
 
-## Technologies Used
-- Java
-- Java AWT
-- Java Util
-- Java Swing
-- BufferedImage
-- Java NIO
+## 📌 About the Project
 
-## Game Controls
-| Key | Action |
-|---|---|
-| W | Move Up |
-| A | Move Left |
-| S | Move Down |
-| D | Move Right |
-| Shift | Run |
-| Space | Attack |
-| Esc | Pause Menu |
+**MathEMazing** is an educational game that uses mathematics as its main learning component. Players explore different places to obtain artifacts that help unlock a story hidden within the game.
 
-## Installation and Setup
-1. Download or clone the repository.
-2. Install the Java Development Kit (JDK).
-3. Open the project using a Java-compatible IDE.
-4. Make sure all required game assets are included.
-5. Run the main Java class to start the game.
+Through mathematical challenges, puzzles, and interactive encounters, players are encouraged to apply their mathematical knowledge while progressing through the adventure. The project aims to make learning mathematics more enjoyable, engaging, and interactive by combining education with exploration and storytelling.
 
-## Project Structure
+**Key Highlights:**
+- 🗺️ Explore different locations and environments.
+- 🧮 Solve mathematical challenges to progress through the game.
+- 🏺 Collect special artifacts throughout the adventure.
+- 📖 Discover the hidden story behind the collected artifacts.
+- ⚔️ Encounter enemies and overcome obstacles.
+
+---
+
+## 📁 Project Structure
+
 ```text
 MathEMazing/
+│
 ├── src/
 │   ├── main.java
 │   ├── Board.java
@@ -69,6 +55,7 @@ MathEMazing/
 │   ├── StoryDemo.java
 │   ├── StoryDialog.java
 │   └── StoryTheme.java
+│
 ├── assets/
 │   ├── 908254660_2309693359884945_8386737374829869193_n.png
 │   ├── Multiplication Antique.png
@@ -114,21 +101,335 @@ MathEMazing/
 │   ├── wall4444.jpg
 │   ├── wall5.jpg
 │   └── wall55.jpg
+│
 ├── game_records.txt
 ├── Test.java
 ├── .gitignore
 └── README.md
 ```
 
-## Project Objectives
+---
+
+## ✨ Game Features
+
+### 🗺️ Exploration
+- Explore different locations throughout the game.
+- Discover new environments and areas.
+- Navigate through maps while avoiding obstacles.
+
+### 🧮 Mathematical Challenges
+- Solve mathematical problems during gameplay.
+- Apply mathematical knowledge to overcome challenges.
+- Use problem-solving skills to make progress.
+
+### 🏺 Artifact Collection
+- Discover and collect special artifacts.
+- Obtain artifacts as part of the game's progression.
+- Uncover the story connected to the collected items.
+
+### 📖 Story Progression
+- Reveal parts of the hidden storyline.
+- Progress through the adventure by collecting artifacts.
+- Experience the story as new areas become accessible.
+
+### ⚔️ Adventure Gameplay
+- Encounter different enemies throughout the game.
+- Navigate through obstacles and challenging environments.
+- Explore multiple stages of the adventure.
+
+---
+
+## 🎯 Game Objectives
+
+The main objective of MathEMazing is to provide an interactive learning experience through adventure gameplay.
+
+Players are expected to:
+- Explore different locations to discover hidden artifacts.
+- Solve mathematical challenges using their knowledge and skills.
+- Overcome obstacles and encounters throughout the game.
+- Collect artifacts to uncover the hidden storyline.
+- Develop problem-solving and critical-thinking skills.
+
+---
+
+## 🎲 How to Play
+
+### Objective
+
+Explore the different locations, overcome challenges, and collect the artifacts needed to uncover the hidden story.
+
+### Gameplay Progression
+
+1. Start the game and enter the adventure.
+2. Explore the available locations and navigate through the maps.
+3. Encounter mathematical challenges and obstacles.
+4. Overcome enemies and progress through the stages.
+5. Collect the required artifacts to reveal more of the story.
+
+---
+
+## 🎮 Controls
+
+Use the following keyboard controls to navigate and interact with the game.
+
+| Key | Action |
+|---|---|
+| **W** | Move Up |
+| **A** | Move Left |
+| **S** | Move Down |
+| **D** | Move Right |
+| **Shift** | Run |
+| **Space** | Attack |
+| **Esc** | Open Pause Menu |
+
+---
+
+## 🛠️ Technologies Used
+
+The project uses the following Java technologies and libraries:
+
+- **Java** – Main programming language used to develop the game.
+- **Java AWT** – Used for graphics and user interface components.
+- **Java Util** – Provides utility classes and data structures.
+- **Java Swing** – Used to create the game's graphical interface.
+- **BufferedImage** – Used for image processing and game graphics.
+- **Java NIO** – Used for file and resource handling.
+
+---
+
+## 🧩 Object-Oriented Programming (OOP) Concepts
+
+MathEMazing applies the four fundamental principles of Object-Oriented Programming (OOP): **Inheritance, Encapsulation, Abstraction, and Polymorphism**. These concepts help organize the game's code, manage its components, and make the program easier to maintain.
+
+### 1. Inheritance
+
+Inheritance allows a class to acquire properties and methods from another class.
+
+**Example:**
+
+```java
+public class Board extends JPanel implements ActionListener {
+    // Game board implementation
+}
+```
+
+```java
+public class EndingDialog extends JDialog {
+    // Ending dialog implementation
+}
+```
+
+**Explanation:**
+
+The `Board` class inherits features from `JPanel`, allowing it to function as a graphical game panel. Similarly, `EndingDialog` inherits from `JDialog`, allowing it to display a customized dialog window. This reduces the need to create graphical interface functionality from scratch.
+
+### 2. Encapsulation
+
+Encapsulation protects an object's data by restricting direct access to its fields and providing methods to interact with them.
+
+**Example:**
+
+```java
+public class Player {
+
+    private int tileX = 15;
+    private int tileY = 0;
+
+    private boolean isMoving = false;
+    private boolean isRunning = false;
+
+    public int getTix() {
+        return tileX;
+    }
+
+    public int getTiy() {
+        return tileY;
+    }
+
+    public boolean isMoving() {
+        return isMoving;
+    }
+}
+```
+
+**Explanation:**
+
+The `Player` class uses private fields to protect the player's position and movement states. Other classes cannot directly access these private variables. Instead, they use public getter methods such as `getTix()`, `getTiy()`, and `isMoving()` to retrieve the necessary information.
+
+### 3. Abstraction
+
+Abstraction hides complex implementation details and provides simpler methods that other parts of the program can use.
+
+**Example:**
+
+```java
+public class Map {
+
+    private ArrayList<String> mapRows = new ArrayList<>();
+
+    private void loadMapFile(String path) {
+        // Reads and stores the map data
+    }
+
+    public int getWidth() {
+        return mapRows.isEmpty() ? 0 : mapRows.get(0).length();
+    }
+
+    public int getHeight() {
+        return mapRows.size();
+    }
+
+    public String getMap(int x, int y) {
+        if (y < 0 || y >= getHeight() ||
+            x < 0 || x >= getWidth()) {
+            return "w";
+        }
+
+        return mapRows.get(y).substring(x, x + 1);
+    }
+}
+```
+
+**Explanation:**
+
+The `Map` class hides the internal process of loading and storing map data through its private `loadMapFile()` method. Other classes can access the map information through simpler public methods such as `getWidth()`, `getHeight()`, and `getMap()`. This allows the game boards to use map information without needing to know how the map files are loaded.
+
+### 4. Polymorphism
+
+Polymorphism allows a method inherited from a parent class or declared through an interface to have different implementations in different classes.
+
+**Example:**
+
+```java
+public class Board extends JPanel implements ActionListener {
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        // Updates Level 1 gameplay
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        // Draws Level 1 graphics
+    }
+}
+```
+
+```java
+public class Board2 extends JPanel implements ActionListener {
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        // Updates Level 2 gameplay
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        // Draws Level 2 graphics
+    }
+}
+```
+
+**Explanation:**
+
+The `Board`, `Board2`, `Board3`, `Board4`, and `Board5` classes implement their own versions of `actionPerformed()` and `paintComponent()`. Although these methods have the same names and override methods from their respective parent types, their implementations perform level-specific game updates and drawing operations. This demonstrates polymorphism through method overriding.
+
+### 📌 Summary of OOP Concepts
+
+| OOP Concept | Implementation in MathEMazing |
+|---|---|
+| **Inheritance** | `Board` extends `JPanel`, while `EndingDialog` and `StoryDialog` extend `JDialog`. |
+| **Encapsulation** | The `Player` class uses private fields and public getter methods to control access to player information. |
+| **Abstraction** | The `Map` class hides map-loading operations and provides public methods to retrieve map information. |
+| **Polymorphism** | The different Board classes override `actionPerformed()` and `paintComponent()` to provide level-specific behavior. |
+
+---
+
+## 🚀 Installation and Setup
+
+Follow these steps to run MathEMazing on your computer.
+
+### 1. Download or Clone the Repository
+
+Download the project ZIP file or clone the repository using Git.
+
+```bash
+git clone https://github.com/avientots/MathEMazing.git
+```
+
+### 2. Install Java Development Kit
+
+Make sure that the Java Development Kit (JDK) is installed on your computer.
+
+### 3. Open the Project
+
+Open the downloaded project using a Java-compatible IDE, such as Visual Studio Code, IntelliJ IDEA, or Eclipse.
+
+### 4. Check the Game Assets
+
+Ensure that the `assets` folder and its required images and map files are included in the project.
+
+### 5. Run the Game
+
+Locate and run the main Java class to start MathEMazing.
+
+---
+
+## 📚 Project Objectives
+
 - Promote mathematical learning through interactive gameplay.
 - Develop problem-solving and critical-thinking skills.
-- Provide an enjoyable educational adventure through exploration and storytelling.
+- Encourage exploration and logical reasoning.
+- Provide an enjoyable educational experience through adventure and storytelling.
+- Combine mathematics and entertainment in one interactive game.
 
-## Developers
-- avientots - Ashley Venice R. Nosquial
-- krshly - Kris Ashley Nicole L. Silos
-- naeriii - Louvelle Jade D. Malabanan
+---
 
-## Project Status
-Currently under development.
+## 👩‍💻 Developers
+
+<table>
+<tr>
+    <th> &nbsp; </th>
+    <th> Name </th>
+</tr>
+<tr>
+    <td><img src="Avatars/lubel2.png" width="100" height="100"></td>
+    <td>
+        <strong>Louvelle Jade D. Malabanan</strong> <br/>
+        <a href="https://github.com/naeriii" target="_blank">
+            <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white">
+        </a>
+    </td>
+</tr>
+<tr>
+    <td><img src="Avatars/bunis.png" width="100" height="100"> </td>
+    <td><strong>Ashley Venice R. Nosquial</strong> <br/>
+    <a href="https://github.com/avientots" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white">
+        </a>
+    </td>
+</tr>
+<tr>
+    <td><img src="Avatars/jolis.png" width="100" height="100"> </td>
+    <td><strong>Kris Ashley Nicole L. Silos</strong> <br/>
+    <a href="https://github.com/krshly" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white">
+        </a>
+    </td>
+</tr>
+</table>
+
+
+---
+
+## 📌 Project Status
+
+**Currently Under Development**
+
+MathEMazing is currently under development, with improvements and additional features being implemented to enhance the overall gameplay and learning experience.
+
+---
+
+**Enjoy exploring, solving, and discovering with MathEMazing! 🎮🧮✨**
