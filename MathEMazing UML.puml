@@ -1,359 +1,144 @@
-@startuml MathEMazing
-title MathEMazing UML 
+@startuml MathEMazing_Updated
+left to right direction
+skinparam backgroundColor #F8FAFC
+skinparam shadowing true
+skinparam roundcorner 12
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
-hide empty members
-
-' MAIN APPLICATION
-
-class Main {
-  -onStart: Runnable
-  +Main(onStart: Runnable)
-  +showMenu(frame: JFrame) {static}
-  +startLevel(frame: JFrame, level: int) {static}
-  +main(args: String[]) {static}
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam class {
+  BorderColor #475569
+  FontColor #0F172A
+  ArrowColor #475569
 }
 
-' GAME LEVELS
-
-class Board {
-  -timer: Timer
-  -m: Map
-  -p: Player
-  -skeleton: Skeleton
-  -score: int
-  -win: boolean
-  -gameOver: boolean
-  +Board()
-  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
-  +actionPerformed(e: ActionEvent)
-  #paintComponent(g: Graphics)
+package "Application / Navigation" #FEF3C7 {
+  class Main #FDE68A {
+    + Main(onStart: Runnable)
+    - showHowItWorks(): void
+    + {static} startLevel(frame: JFrame, level: int): void
+    - swapTo(frame: JFrame, panel: JComponent): void
+  }
 }
 
-class Board2 {
-  -timer: Timer
-  -m: Map2
-  -p: Player
-  -boss: MossyRock
-  -score: int
-  +Board2()
-  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
-  +actionPerformed(e: ActionEvent)
-  #paintComponent(g: Graphics)
+package "Level Boards" #DCFCE7 {
+  class Board #BBF7D0 {
+    - m: Map
+    - p: Player
+    - skeleton: Skeleton
+    - score: int
+    + setCallbacks(onNext, onRestart, onMenu): void
+    + actionPerformed(e: ActionEvent): void
+    # paintComponent(g: Graphics): void
+  }
+  class Board2 #BBF7D0 {
+    - m: Map2
+    - p: Player
+    - boss: MossyRock
+    - score: int
+    + setCallbacks(onNext, onRestart, onMenu): void
+    + actionPerformed(e: ActionEvent): void
+    # paintComponent(g: Graphics): void
+  }
+  class Board3 #BBF7D0 {
+    - m: Map3
+    - p: Player
+    - mummy: Mummy
+    - score: int
+    + setCallbacks(onNext, onRestart, onMenu): void
+    + actionPerformed(e: ActionEvent): void
+    # paintComponent(g: Graphics): void
+  }
+  class Board4 #BBF7D0 {
+    - m: Map4
+    - p: Player
+    - snake: Snake4
+    - score: int
+    + setCallbacks(onNext, onRestart, onMenu): void
+    + actionPerformed(e: ActionEvent): void
+    # paintComponent(g: Graphics): void
+  }
+  class Board5 #BBF7D0 {
+    - m: Map5
+    - p: Player
+    - greek: Greek5
+    - score: int
+    + setCallbacks(onNext, onRestart, onMenu): void
+    + actionPerformed(e: ActionEvent): void
+    # paintComponent(g: Graphics): void
+  }
 }
 
-class Board3 {
-  -timer: Timer
-  -m: Map3
-  -p: Player
-  -mummy: Mummy
-  -score: int
-  +Board3()
-  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
-  +actionPerformed(e: ActionEvent)
-  #paintComponent(g: Graphics)
+package "Player" #DBEAFE {
+  class Player #BFDBFE {
+    - tileX: int
+    - tileY: int
+    - pixelX: double
+    - pixelY: double
+    - isMoving: boolean
+    - isRunning: boolean
+    - isAttacking: boolean
+    + move(dx: int, dy: int, running: boolean): void
+    + attack(): void
+    + pushBack(): void
+    + setPosition(x: int, y: int): void
+    + update(): void
+    + getTix(): int
+    + getTiy(): int
+  }
 }
 
-class Board4 {
-  -timer: Timer
-  -m: Map4
-  -p: Player
-  -snake: Snake4
-  -score: int
-  +Board4()
-  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
-  +actionPerformed(e: ActionEvent)
-  #paintComponent(g: Graphics)
+package "Enemies" #FEE2E2 {
+  class Skeleton #FECACA { + update(): void; + getFrame(): BufferedImage; + isDefeated(): boolean; + setDefeated(value: boolean): void }
+  class MossyRock #FECACA { + update(): void; + getFrame(): BufferedImage; + isDefeated(): boolean; + setDefeated(value: boolean): void }
+  class Mummy #FECACA { + update(): void; + getFrame(): BufferedImage; + isDefeated(): boolean; + setDefeated(value: boolean): void }
+  class Snake4 #FECACA { + update(): void; + getFrame(): BufferedImage; + isDefeated(): boolean; + setDefeated(value: boolean): void }
+  class Greek5 #FECACA { + update(): void; + getFrame(): BufferedImage; + isDefeated(): boolean; + setDefeated(value: boolean): void }
+  class MossyRock3 #FECACA { + update(): void; + getFrame(): BufferedImage; + isDefeated(): boolean; + setDefeated(value: boolean): void }
+  class Mami5 #FECACA { + update(): void; + getFrame(): BufferedImage; + isDefeated(): boolean; + setDefeated(value: boolean): void }
 }
 
-class Board5 {
-  -timer: Timer
-  -m: Map5
-  -p: Player
-  -greek: Greek5
-  -score: int
-  +Board5()
-  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
-  +actionPerformed(e: ActionEvent)
-  #paintComponent(g: Graphics)
+package "Maze Maps" #EDE9FE {
+  class Map #DDD6FE { - mapRows: ArrayList<String>; - grass: Image; - wall: Image; - finish: Image; - loadMapFile(path: String): void; + getWidth(): int; + getHeight(): int; + getMap(x: int, y: int): String }
+  class Map2 #DDD6FE
+  class Map3 #DDD6FE
+  class Map4 #DDD6FE
+  class Map5 #DDD6FE
 }
 
-' PLAYER
-
-class Player {
-  -tileX: int
-  -tileY: int
-  -prevX: int
-  -prevY: int
-  -pixelX: double
-  -pixelY: double
-  -direction: int
-  -currentFrame: int
-  -isMoving: boolean
-  -isRunning: boolean
-  -isAttacking: boolean
-  +Player()
-  +move(dx: int, dy: int, running: boolean)
-  +attack()
-  +pushBack()
-  +setPosition(x: int, y: int)
-  +update()
-  +getPlayerFrame(): BufferedImage
-  +getTix(): int
-  +getTiy(): int
-  +getPixelX(): int
-  +getPixelY(): int
-  +isMoving(): boolean
-  +isAttacking(): boolean
+package "Questions, Story & Records" #FFEDD5 {
+  class QuestionDialog #FED7AA {
+    + ask(parent, message, title, messageType): String
+    + message(parent, message): void
+    + choose(parent, message, title, optionType, ...): int
+  }
+  class StoryData #FED7AA {
+    + TITLES: String[]
+    + BODY: String[]
+    + QUOTES: String[]
+    + ENDING_A: String
+    + ENDING_B: String
+  }
+  class StoryDialog #FED7AA { - fullText: String; + {static} show(owner: Window, part: int): void }
+  class EndingDialog #FED7AA { - result: Result; + show(owner: Window): Result }
+  class GameRecords #FED7AA {
+    - currentPlayer: String
+    - sessionScores: int[]
+    + startNewSession(name: String): void
+    + recordLevelScore(level: int, score: int): void
+    + saveCompletedRun(): void
+    + showSummaryDialog(owner: Window): void
+  }
 }
 
-class Player5 {
-  ' Separate class present in the repository
+package "UI Helpers / Themes" #E0F2FE {
+  class GameTheme #BAE6FD { + accent(level: int): Color; + drawBackground(...): void; + drawPanel(...): void; + drawMarker(...): void }
+  class StoryTheme #BAE6FD
+  class PauseButtonHelper #BAE6FD { + attach(board: JPanel, level: int, ...): void; + showPopup(parent: Component, level: int, ...): void }
 }
 
-' MAP CLASSES
-
-class Map {
-  -mapRows: ArrayList<String>
-  -grass: Image
-  -wall: Image
-  -finish: Image
-  +Map()
-  +getWidth(): int
-  +getHeight(): int
-  +getGrass(): Image
-  +getWall(): Image
-  +getFinish(): Image
-  +getMap(x: int, y: int): String
-}
-class Map2 {
-  -mapRows: ArrayList<String>
-  -grass: Image
-  -wall: Image
-  -finish: Image
-  +Map2()
-  +getWidth(): int
-  +getHeight(): int
-  +getGrass(): Image
-  +getWall(): Image
-  +getFinish(): Image
-  +getMap(x: int, y: int): String
-}
-class Map3 {
-  -mapRows: ArrayList<String>
-  -grass: Image
-  -wall: Image
-  -finish: Image
-  +Map3()
-  +getWidth(): int
-  +getHeight(): int
-  +getGrass(): Image
-  +getWall(): Image
-  +getFinish(): Image
-  +getMap(x: int, y: int): String
-}
-class Map4 {
-  -mapRows: ArrayList<String>
-  -grass: Image
-  -wall: Image
-  -finish: Image
-  +Map4()
-  +getWidth(): int
-  +getHeight(): int
-  +getGrass(): Image
-  +getWall(): Image
-  +getFinish(): Image
-  +getMap(x: int, y: int): String
-}
-class Map5 {
-  -mapRows: ArrayList<String>
-  -grass: Image
-  -wall: Image
-  -finish: Image
-  +Map5()
-  +getWidth(): int
-  +getHeight(): int
-  +getGrass(): Image
-  +getWall(): Image
-  +getFinish(): Image
-  +getMap(x: int, y: int): String
-}
-
-' ENEMIES
-
-class Skeleton {
-  -tileX: int
-  -tileY: int
-  -pixelX: double
-  -pixelY: double
-  -defeated: boolean
-  +Skeleton()
-  +update()
-  +getFrame(): BufferedImage
-  +getX(): int
-  +getY(): int
-  +getPixelX(): int
-  +getPixelY(): int
-  +isDefeated(): boolean
-  +setDefeated(defeated: boolean)
-}
-class MossyRock {
-  -tileX: int
-  -tileY: int
-  -pixelX: double
-  -pixelY: double
-  -defeated: boolean
-  +MossyRock()
-  +update()
-  +getFrame(): BufferedImage
-  +getX(): int
-  +getY(): int
-  +isDefeated(): boolean
-  +setDefeated(defeated: boolean)
-}
-class MossyRock3 {
-  +MossyRock3()
-  +update()
-  +getFrame(): BufferedImage
-  +isDefeated(): boolean
-  +setDefeated(defeated: boolean)
-}
-class Mummy {
-  -tileX: int
-  -tileY: int
-  -pixelX: double
-  -pixelY: double
-  -defeated: boolean
-  +Mummy()
-  +update()
-  +getFrame(): BufferedImage
-  +getX(): int
-  +getY(): int
-  +isDefeated(): boolean
-  +setDefeated(defeated: boolean)
-}
-class Snake4 {
-  -tileX: int
-  -tileY: int
-  -pixelX: double
-  -pixelY: double
-  -defeated: boolean
-  +Snake4()
-  +update()
-  +getFrame(): BufferedImage
-  +getX(): int
-  +getY(): int
-  +isDefeated(): boolean
-  +setDefeated(defeated: boolean)
-}
-class Greek5 {
-  -tileX: int
-  -tileY: int
-  -pixelX: double
-  -pixelY: double
-  -defeated: boolean
-  +Greek5()
-  +update()
-  +getFrame(): BufferedImage
-  +getX(): int
-  +getY(): int
-  +isDefeated(): boolean
-  +setDefeated(defeated: boolean)
-}
-class Mami5 {
-  +Mami5()
-  +update()
-  +getFrame(): BufferedImage
-  +isDefeated(): boolean
-  +setDefeated(defeated: boolean)
-}
-
-' SUPPORT / UI / STORY
-
-class GameRecords {
-  -DB_FILE: String {static}
-  -currentPlayer: String {static}
-  +startNewSession(name: String) {static}
-  +recordLevelScore(level: int, score: int) {static}
-  +saveCompletedRun() {static}
-  +promptPlayerName(parent: Component): String {static}
-  +showSummaryDialog(owner: Window) {static}
-}
-
-class GameTheme {
-  +CREAM: Color {static}
-  +accent(level: int): Color {static}
-  +drawBackground(g2d: Graphics2D, w: int, h: int, level: int) {static}
-  +drawPanel(g2d: Graphics2D, x: int, y: int, w: int, h: int, level: int) {static}
-  +drawMarker(g2d: Graphics2D, level: int, x: int, y: int, tileSize: int) {static}
-}
-
-class QuestionDialog {
-  +ask(parent: Component, message: Object, title: String, messageType: int): String {static}
-  +message(parent: Component, message: Object) {static}
-  +choose(parent: Component, message: Object, title: String, optionType: int, messageType: int, icon: Icon, options: Object[], initialValue: Object): int {static}
-}
-
-class PauseButtonHelper {
-  +attach(board: JPanel, level: int, onOpenPause: Runnable, onResume: Runnable) {static}
-  +showPopup(parent: Component, level: int, onResume: Runnable) {static}
-}
-
-class StoryData {
-  +PART5_TITLE: String {static}
-  +CHOICE_PROMPT: String {static}
-  +CHOICE_A: String {static}
-  +CHOICE_B: String {static}
-}
-
-class StoryDialog {
-  +show(owner: Window, part: int) {static}
-}
-
-class EndingDialog {
-  +show(owner: Window): Result {static}
-}
-enum "EndingDialog.Result" as EndingDialogResult {
-  BACK_TO_MENU
-  PLAY_AGAIN
-}
-
-class StoryTheme {
-  +GOLD: Color {static}
-  +GOLD_DARK: Color {static}
-  +CREAM: Color {static}
-  +TEXT_FONT: Font {static}
-  +QUOTE_FONT: Font {static}
-  +getBg(part: int): Color {static}
-  +getEdge(part: int): Color {static}
-  +getAccent(part: int): Color {static}
-}
-
-' Keyboard listener inner classes declared inside each Board
-
-class "Board.Al" as BoardAl {
-  +keyPressed(e: KeyEvent)
-  +keyReleased(e: KeyEvent)
-}
-class "Board2.Al" as Board2Al {
-  +keyPressed(e: KeyEvent)
-  +keyReleased(e: KeyEvent)
-}
-class "Board3.Al" as Board3Al {
-  +keyPressed(e: KeyEvent)
-  +keyReleased(e: KeyEvent)
-}
-class "Board4.Al" as Board4Al {
-  +keyPressed(e: KeyEvent)
-  +keyReleased(e: KeyEvent)
-}
-class "Board5.Al" as Board5Al {
-  +keyPressed(e: KeyEvent)
-  +keyReleased(e: KeyEvent)
-}
-
-' INHERITANCE / IMPLEMENTS
-
+' Java inheritance and interface implementation
 Main --|> JPanel
 Board --|> JPanel
 Board2 --|> JPanel
@@ -363,80 +148,90 @@ Board5 --|> JPanel
 EndingDialog --|> JDialog
 StoryDialog --|> JDialog
 Board ..|> ActionListener
-BoardAl --|> KeyAdapter
-Board2Al --|> KeyAdapter
-Board3Al --|> KeyAdapter
-Board4Al --|> KeyAdapter
-Board5Al --|> KeyAdapter
-Board *-- BoardAl
-Board2 *-- Board2Al
-Board3 *-- Board3Al
-Board4 *-- Board4Al
-Board5 *-- Board5Al
-EndingDialog ..> EndingDialogResult
 Board2 ..|> ActionListener
 Board3 ..|> ActionListener
 Board4 ..|> ActionListener
 Board5 ..|> ActionListener
 
-' APPLICATION FLOW / USAGE
+' Board owns/uses its level-specific game objects
+Board *-- Player
+Board *-- Map
+Board *-- Skeleton
+Board2 *-- Player
+Board2 *-- Map2
+Board2 *-- MossyRock
+Board3 *-- Player
+Board3 *-- Map3
+Board3 *-- Mummy
+Board4 *-- Player
+Board4 *-- Map4
+Board4 *-- Snake4
+Board5 *-- Player
+Board5 *-- Map5
+Board5 *-- Greek5
 
-Main ..> Board : creates by level
-Main ..> Board2 : creates by level
-Main ..> Board3 : creates by level
-Main ..> Board4 : creates by level
-Main ..> Board5 : creates by level
-Main ..> GameRecords : player session
-
-Board --> Map : uses
-Board --> Player : controls
-Board --> Skeleton : enemy
-Board2 --> Map2 : uses
-Board2 --> Player : controls
-Board2 --> MossyRock : enemy
-Board3 --> Map3 : uses
-Board3 --> Player : controls
-Board3 --> Mummy : enemy
-Board4 --> Map4 : uses
-Board4 --> Player : controls
-Board4 --> Snake4 : enemy
-Board5 --> Map5 : uses
-Board5 --> Player : controls
-Board5 --> Greek5 : enemy
-
+' Application navigation and shared services
+Main ..> Board : creates level 1
+Main ..> Board2 : creates level 2
+Main ..> Board3 : creates level 3
+Main ..> Board4 : creates level 4
+Main ..> Board5 : creates level 5
 Board ..> QuestionDialog
 Board2 ..> QuestionDialog
 Board3 ..> QuestionDialog
 Board4 ..> QuestionDialog
 Board5 ..> QuestionDialog
+Board ..> GameRecords
+Board2 ..> GameRecords
+Board3 ..> GameRecords
+Board4 ..> GameRecords
+Board5 ..> GameRecords
+Board ..> StoryDialog
+Board2 ..> StoryDialog
+Board3 ..> StoryDialog
+Board4 ..> StoryDialog
+Board5 ..> StoryDialog
+StoryDialog ..> StoryData
+StoryDialog ..> StoryTheme
+EndingDialog ..> StoryData
+Board ..> GameTheme
+Board2 ..> GameTheme
+Board3 ..> GameTheme
+Board4 ..> GameTheme
+Board5 ..> GameTheme
 Board ..> PauseButtonHelper
 Board2 ..> PauseButtonHelper
 Board3 ..> PauseButtonHelper
 Board4 ..> PauseButtonHelper
 Board5 ..> PauseButtonHelper
 
-Board ..> GameRecords
-Board2 ..> GameRecords
-Board3 ..> GameRecords
-Board4 ..> GameRecords
-Board5 ..> GameRecords
+note right of Board
+  Each Board is a separate level panel.
+  They do not inherit from one another;
+  each directly extends JPanel and
+  implements ActionListener.
+end note
 
-Board ..> StoryDialog
-Board2 ..> StoryDialog
-Board3 ..> StoryDialog
-Board4 ..> StoryDialog
-Board5 ..> EndingDialog
+note bottom of Skeleton
+  Enemy types are separate classes in the
+  current source. No shared Enemy or
+  Character superclass is declared.
+end note
 
-Board ..> GameTheme
-Board2 ..> GameTheme
-Board3 ..> GameTheme
-Board4 ..> GameTheme
-Board5 ..> GameTheme
+note bottom of StoryData
+  Proposal-to-code mapping:
+  Enemy -> Skeleton, MossyRock, Mummy, Snake4, Greek5, etc.
+  Maze -> Map, Map2, Map3, Map4, Map5
+  Question -> QuestionDialog + question logic in Board classes
+  Story -> StoryData + StoryDialog
+  Summary of Progress -> GameRecords
+end note
 
-StoryDialog ..> StoryData
-StoryDialog ..> StoryTheme
-EndingDialog ..> StoryData
-EndingDialog ..> StoryTheme
-StoryTheme ..> GameTheme
-
+legend right
+  |= Relationship |= Meaning |
+  | --|> | Class inheritance |
+  | ..|> | Interface implementation |
+  | *-- | Composition / owned game object |
+  | ..> | Dependency / uses |
+endlegend
 @enduml
