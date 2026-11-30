@@ -1,0 +1,442 @@
+@startuml MathEMazing
+title MathEMazing UML 
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+' MAIN APPLICATION
+
+class Main {
+  -onStart: Runnable
+  +Main(onStart: Runnable)
+  +showMenu(frame: JFrame) {static}
+  +startLevel(frame: JFrame, level: int) {static}
+  +main(args: String[]) {static}
+}
+
+' GAME LEVELS
+
+class Board {
+  -timer: Timer
+  -m: Map
+  -p: Player
+  -skeleton: Skeleton
+  -score: int
+  -win: boolean
+  -gameOver: boolean
+  +Board()
+  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
+  +actionPerformed(e: ActionEvent)
+  #paintComponent(g: Graphics)
+}
+
+class Board2 {
+  -timer: Timer
+  -m: Map2
+  -p: Player
+  -boss: MossyRock
+  -score: int
+  +Board2()
+  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
+  +actionPerformed(e: ActionEvent)
+  #paintComponent(g: Graphics)
+}
+
+class Board3 {
+  -timer: Timer
+  -m: Map3
+  -p: Player
+  -mummy: Mummy
+  -score: int
+  +Board3()
+  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
+  +actionPerformed(e: ActionEvent)
+  #paintComponent(g: Graphics)
+}
+
+class Board4 {
+  -timer: Timer
+  -m: Map4
+  -p: Player
+  -snake: Snake4
+  -score: int
+  +Board4()
+  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
+  +actionPerformed(e: ActionEvent)
+  #paintComponent(g: Graphics)
+}
+
+class Board5 {
+  -timer: Timer
+  -m: Map5
+  -p: Player
+  -greek: Greek5
+  -score: int
+  +Board5()
+  +setCallbacks(onNext: Runnable, onRestart: Runnable, onMenu: Runnable)
+  +actionPerformed(e: ActionEvent)
+  #paintComponent(g: Graphics)
+}
+
+' PLAYER
+
+class Player {
+  -tileX: int
+  -tileY: int
+  -prevX: int
+  -prevY: int
+  -pixelX: double
+  -pixelY: double
+  -direction: int
+  -currentFrame: int
+  -isMoving: boolean
+  -isRunning: boolean
+  -isAttacking: boolean
+  +Player()
+  +move(dx: int, dy: int, running: boolean)
+  +attack()
+  +pushBack()
+  +setPosition(x: int, y: int)
+  +update()
+  +getPlayerFrame(): BufferedImage
+  +getTix(): int
+  +getTiy(): int
+  +getPixelX(): int
+  +getPixelY(): int
+  +isMoving(): boolean
+  +isAttacking(): boolean
+}
+
+class Player5 {
+  ' Separate class present in the repository
+}
+
+' MAP CLASSES
+
+class Map {
+  -mapRows: ArrayList<String>
+  -grass: Image
+  -wall: Image
+  -finish: Image
+  +Map()
+  +getWidth(): int
+  +getHeight(): int
+  +getGrass(): Image
+  +getWall(): Image
+  +getFinish(): Image
+  +getMap(x: int, y: int): String
+}
+class Map2 {
+  -mapRows: ArrayList<String>
+  -grass: Image
+  -wall: Image
+  -finish: Image
+  +Map2()
+  +getWidth(): int
+  +getHeight(): int
+  +getGrass(): Image
+  +getWall(): Image
+  +getFinish(): Image
+  +getMap(x: int, y: int): String
+}
+class Map3 {
+  -mapRows: ArrayList<String>
+  -grass: Image
+  -wall: Image
+  -finish: Image
+  +Map3()
+  +getWidth(): int
+  +getHeight(): int
+  +getGrass(): Image
+  +getWall(): Image
+  +getFinish(): Image
+  +getMap(x: int, y: int): String
+}
+class Map4 {
+  -mapRows: ArrayList<String>
+  -grass: Image
+  -wall: Image
+  -finish: Image
+  +Map4()
+  +getWidth(): int
+  +getHeight(): int
+  +getGrass(): Image
+  +getWall(): Image
+  +getFinish(): Image
+  +getMap(x: int, y: int): String
+}
+class Map5 {
+  -mapRows: ArrayList<String>
+  -grass: Image
+  -wall: Image
+  -finish: Image
+  +Map5()
+  +getWidth(): int
+  +getHeight(): int
+  +getGrass(): Image
+  +getWall(): Image
+  +getFinish(): Image
+  +getMap(x: int, y: int): String
+}
+
+' ENEMIES
+
+class Skeleton {
+  -tileX: int
+  -tileY: int
+  -pixelX: double
+  -pixelY: double
+  -defeated: boolean
+  +Skeleton()
+  +update()
+  +getFrame(): BufferedImage
+  +getX(): int
+  +getY(): int
+  +getPixelX(): int
+  +getPixelY(): int
+  +isDefeated(): boolean
+  +setDefeated(defeated: boolean)
+}
+class MossyRock {
+  -tileX: int
+  -tileY: int
+  -pixelX: double
+  -pixelY: double
+  -defeated: boolean
+  +MossyRock()
+  +update()
+  +getFrame(): BufferedImage
+  +getX(): int
+  +getY(): int
+  +isDefeated(): boolean
+  +setDefeated(defeated: boolean)
+}
+class MossyRock3 {
+  +MossyRock3()
+  +update()
+  +getFrame(): BufferedImage
+  +isDefeated(): boolean
+  +setDefeated(defeated: boolean)
+}
+class Mummy {
+  -tileX: int
+  -tileY: int
+  -pixelX: double
+  -pixelY: double
+  -defeated: boolean
+  +Mummy()
+  +update()
+  +getFrame(): BufferedImage
+  +getX(): int
+  +getY(): int
+  +isDefeated(): boolean
+  +setDefeated(defeated: boolean)
+}
+class Snake4 {
+  -tileX: int
+  -tileY: int
+  -pixelX: double
+  -pixelY: double
+  -defeated: boolean
+  +Snake4()
+  +update()
+  +getFrame(): BufferedImage
+  +getX(): int
+  +getY(): int
+  +isDefeated(): boolean
+  +setDefeated(defeated: boolean)
+}
+class Greek5 {
+  -tileX: int
+  -tileY: int
+  -pixelX: double
+  -pixelY: double
+  -defeated: boolean
+  +Greek5()
+  +update()
+  +getFrame(): BufferedImage
+  +getX(): int
+  +getY(): int
+  +isDefeated(): boolean
+  +setDefeated(defeated: boolean)
+}
+class Mami5 {
+  +Mami5()
+  +update()
+  +getFrame(): BufferedImage
+  +isDefeated(): boolean
+  +setDefeated(defeated: boolean)
+}
+
+' SUPPORT / UI / STORY
+
+class GameRecords {
+  -DB_FILE: String {static}
+  -currentPlayer: String {static}
+  +startNewSession(name: String) {static}
+  +recordLevelScore(level: int, score: int) {static}
+  +saveCompletedRun() {static}
+  +promptPlayerName(parent: Component): String {static}
+  +showSummaryDialog(owner: Window) {static}
+}
+
+class GameTheme {
+  +CREAM: Color {static}
+  +accent(level: int): Color {static}
+  +drawBackground(g2d: Graphics2D, w: int, h: int, level: int) {static}
+  +drawPanel(g2d: Graphics2D, x: int, y: int, w: int, h: int, level: int) {static}
+  +drawMarker(g2d: Graphics2D, level: int, x: int, y: int, tileSize: int) {static}
+}
+
+class QuestionDialog {
+  +ask(parent: Component, message: Object, title: String, messageType: int): String {static}
+  +message(parent: Component, message: Object) {static}
+  +choose(parent: Component, message: Object, title: String, optionType: int, messageType: int, icon: Icon, options: Object[], initialValue: Object): int {static}
+}
+
+class PauseButtonHelper {
+  +attach(board: JPanel, level: int, onOpenPause: Runnable, onResume: Runnable) {static}
+  +showPopup(parent: Component, level: int, onResume: Runnable) {static}
+}
+
+class StoryData {
+  +PART5_TITLE: String {static}
+  +CHOICE_PROMPT: String {static}
+  +CHOICE_A: String {static}
+  +CHOICE_B: String {static}
+}
+
+class StoryDialog {
+  +show(owner: Window, part: int) {static}
+}
+
+class EndingDialog {
+  +show(owner: Window): Result {static}
+}
+enum "EndingDialog.Result" as EndingDialogResult {
+  BACK_TO_MENU
+  PLAY_AGAIN
+}
+
+class StoryTheme {
+  +GOLD: Color {static}
+  +GOLD_DARK: Color {static}
+  +CREAM: Color {static}
+  +TEXT_FONT: Font {static}
+  +QUOTE_FONT: Font {static}
+  +getBg(part: int): Color {static}
+  +getEdge(part: int): Color {static}
+  +getAccent(part: int): Color {static}
+}
+
+' Keyboard listener inner classes declared inside each Board
+
+class "Board.Al" as BoardAl {
+  +keyPressed(e: KeyEvent)
+  +keyReleased(e: KeyEvent)
+}
+class "Board2.Al" as Board2Al {
+  +keyPressed(e: KeyEvent)
+  +keyReleased(e: KeyEvent)
+}
+class "Board3.Al" as Board3Al {
+  +keyPressed(e: KeyEvent)
+  +keyReleased(e: KeyEvent)
+}
+class "Board4.Al" as Board4Al {
+  +keyPressed(e: KeyEvent)
+  +keyReleased(e: KeyEvent)
+}
+class "Board5.Al" as Board5Al {
+  +keyPressed(e: KeyEvent)
+  +keyReleased(e: KeyEvent)
+}
+
+' INHERITANCE / IMPLEMENTS
+
+Main --|> JPanel
+Board --|> JPanel
+Board2 --|> JPanel
+Board3 --|> JPanel
+Board4 --|> JPanel
+Board5 --|> JPanel
+EndingDialog --|> JDialog
+StoryDialog --|> JDialog
+Board ..|> ActionListener
+BoardAl --|> KeyAdapter
+Board2Al --|> KeyAdapter
+Board3Al --|> KeyAdapter
+Board4Al --|> KeyAdapter
+Board5Al --|> KeyAdapter
+Board *-- BoardAl
+Board2 *-- Board2Al
+Board3 *-- Board3Al
+Board4 *-- Board4Al
+Board5 *-- Board5Al
+EndingDialog ..> EndingDialogResult
+Board2 ..|> ActionListener
+Board3 ..|> ActionListener
+Board4 ..|> ActionListener
+Board5 ..|> ActionListener
+
+' APPLICATION FLOW / USAGE
+
+Main ..> Board : creates by level
+Main ..> Board2 : creates by level
+Main ..> Board3 : creates by level
+Main ..> Board4 : creates by level
+Main ..> Board5 : creates by level
+Main ..> GameRecords : player session
+
+Board --> Map : uses
+Board --> Player : controls
+Board --> Skeleton : enemy
+Board2 --> Map2 : uses
+Board2 --> Player : controls
+Board2 --> MossyRock : enemy
+Board3 --> Map3 : uses
+Board3 --> Player : controls
+Board3 --> Mummy : enemy
+Board4 --> Map4 : uses
+Board4 --> Player : controls
+Board4 --> Snake4 : enemy
+Board5 --> Map5 : uses
+Board5 --> Player : controls
+Board5 --> Greek5 : enemy
+
+Board ..> QuestionDialog
+Board2 ..> QuestionDialog
+Board3 ..> QuestionDialog
+Board4 ..> QuestionDialog
+Board5 ..> QuestionDialog
+Board ..> PauseButtonHelper
+Board2 ..> PauseButtonHelper
+Board3 ..> PauseButtonHelper
+Board4 ..> PauseButtonHelper
+Board5 ..> PauseButtonHelper
+
+Board ..> GameRecords
+Board2 ..> GameRecords
+Board3 ..> GameRecords
+Board4 ..> GameRecords
+Board5 ..> GameRecords
+
+Board ..> StoryDialog
+Board2 ..> StoryDialog
+Board3 ..> StoryDialog
+Board4 ..> StoryDialog
+Board5 ..> EndingDialog
+
+Board ..> GameTheme
+Board2 ..> GameTheme
+Board3 ..> GameTheme
+Board4 ..> GameTheme
+Board5 ..> GameTheme
+
+StoryDialog ..> StoryData
+StoryDialog ..> StoryTheme
+EndingDialog ..> StoryData
+EndingDialog ..> StoryTheme
+StoryTheme ..> GameTheme
+
+@enduml
