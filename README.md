@@ -27,7 +27,7 @@ Through mathematical challenges, puzzles, and interactive encounters, players ar
 |:---:|:---:|
 | <img src="Avatars/menu.png" width="100%"><br/>**Main Menu** | <img src="Avatars/map1.png" width="100%"><br/>**Map 1** |
 | <img src="Avatars/map2.png" width="100%"><br/>**Map 2** | <img src="Avatars/map3.png" width="100%"><br/>**Map 3** |
-| <img src="Avatars/map4.png" width="100%"><br/>**Map 4** | <img src="Avatar/map5.png" width="100%"><br/>**Map 5** |
+| <img src="Avatars/map4.png" width="100%"><br/>**Map 4** | <img src="Avatars/map5.png" width="100%"><br/>**Map 5** |
 | <img src="Avatars/hallofrecs.png" width="100%"><br/>**Hall of Record** | <img src="Avatars/question.png" width="100%"><br/>**Questions** |
 
 ---
