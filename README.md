@@ -438,7 +438,7 @@ Locate and run the main Java class to start MathEMazing.
 
 We are truly thankful to our instructor, **Ms. Fatima Marie Agdon**, for guiding us and helping us learn along the way. To our team, thanks for the patience, hard work, and cooperation. Every contribution mattered, and we are proud of what we accomplished together.
 
-**Follow our Instructor on Github**
+**Follow our Instructor on Github ⸜(｡˃ ᵕ ˂ )⸝♡!**
 <tr>
     <td><img src="Avatars/mammarie.png" width="100" height="100"> </td>
     <td><strong>Ms. Fatima Marie Agdon </strong> <br/>
