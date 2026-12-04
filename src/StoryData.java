@@ -6,10 +6,10 @@ public class StoryData {
 
     // Index 0 = Part 1 ... index 3 = Part 4 (Part 5 is handled by EndingDialog)
     public static final String[] TITLES = {
-        "The Seamstress",
-        "The Young Traveler",
-        "The Singer",
-        "The Writer"
+        "Chapter 1: The Seamstress",
+        "Chapter 2: The Young Traveler",
+        "Chapter 3: The Singer",
+        "Chapter 4: The Writer"
     };
 
     public static final String[] BODY = {
@@ -79,7 +79,7 @@ public class StoryData {
     };
 
     // ---------- PART 5 ----------
-    public static final String PART5_TITLE = "The Last Page";
+    public static final String PART5_TITLE = "Chapter 5: The Last Page";
 
     public static final String PART5_REVEAL =
         """

@@ -426,9 +426,9 @@ Locate and run the main Java class to start MathEMazing.
 
 ## 📌 Project Status
 
-**Currently Under Development**
+**Completed**
 
-MathEMazing is currently under development, with improvements and additional features being implemented to enhance the overall gameplay and learning experience.
+MATHeMAZING is finally complete! After much development and refinement, the game now delivers the full gameplay and learning experience we set out to create.
 
 ---
 

@@ -20,7 +20,7 @@ public class Main extends JPanel {
         TitleComponent title = new TitleComponent();
         title.setAlignmentX(CENTER_ALIGNMENT);
 
-        JLabel tagline = new JLabel("Solve the math. Beat the guardian. Claim the crown.");
+        JLabel tagline = new JLabel("Solve the math. Beat the guardian. Claim the reward.");
         tagline.setFont(new Font("Courier New", Font.PLAIN, 22));
         tagline.setForeground(new Color(216, 212, 188));
         tagline.setAlignmentX(CENTER_ALIGNMENT);
@@ -46,10 +46,6 @@ public class Main extends JPanel {
         buttons.add(how);
         buttons.setAlignmentX(CENTER_ALIGNMENT);
 
-        JLabel controls = new JLabel("wow peace");
-        controls.setFont(new Font("Courier New", Font.PLAIN, 16));
-        controls.setForeground(MUTED);
-        controls.setAlignmentX(CENTER_ALIGNMENT);
 
         content.add(title);
         content.add(Box.createVerticalStrut(60));
@@ -57,7 +53,6 @@ public class Main extends JPanel {
         content.add(Box.createVerticalStrut(50));
         content.add(buttons);
         content.add(Box.createVerticalStrut(10));
-        content.add(controls);
 
         add(content);
     }
@@ -77,18 +72,31 @@ public class Main extends JPanel {
         heading.setForeground(GOLD);
 
         JTextArea text = new JTextArea(
-            "1. Explore the maze with W A S D or the arrow keys.\n"
-          + "   Hold Shift to run. Press Space to attack.\n"
-          + "   Press Esc to pause.\n\n"
-          + "2. Yellow dots are math tiles. Step on one to get a\n"
-          + "   question. Correct: +10. Wrong: -50 and you are\n"
-          + "   pushed back.\n\n"
-          + "3. Touch the guardian for the final challenge.\n"
-          + "   Correct: +50. Wrong: -60.\n\n"
-          + "4. Defeat the guardian, then reach the finish tile\n"
-          + "   for +100 and the win. Each level unlocks a part\n"
+            "1. MOVE\n"
+          + "   Use W A S D or the arrow keys. Hold Shift to run.\n"
+          + "   Press Space to attack. Press Esc or the || button\n"
+          + "   to pause.\n\n"
+          + "2. RESTORE THE MEMORIES\n"
+          + "   Memory fragments are scattered around the maze.\n"
+          + "   They look different in every level. Step on one\n"
+          + "   to answer a question.\n"
+          + "   Correct: +10 points.\n"
+          + "   Wrong: -50 points and you are pushed back.\n\n"
+          + "3. FACE THE GUARDIAN\n"
+          + "   Touch the guardian for the final challenge.\n"
+          + "   Correct: +50 points. Wrong: -60 points.\n\n"
+          + "4. CLAIM THE CROWN\n"
+          + "   Defeat the guardian, then reach the finish tile\n"
+          + "   for +100 points. Every level reveals a new part\n"
           + "   of the story.\n\n"
-          + "Your score starts at 150. Hit zero and it is game over.");
+          + "5. THE LEVELS\n"
+          + "   Level 1: Addition       Level 2: Subtraction\n"
+          + "   Level 3: Multiplication Level 4: Division\n"
+          + "   Level 5: Mixed\n\n"
+          + "6. SCORE\n"
+          + "   Every level starts at 150 points. Hit zero and\n"
+          + "   it is game over. Finish all 5 levels to enter\n"
+          + "   the Hall of Records.");
         text.setEditable(false);
         text.setFocusable(false);
         text.setOpaque(false);
